@@ -4,13 +4,21 @@ import { useAuth } from "../auth/AuthContext";
 
 /** Profile page — stats + per-topic accuracy bars. */
 export function ProfilePage() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const { data: topics } = useQuery({ queryKey: ["my-topics"], queryFn: api.myTopics });
   if (!user) return null;
 
   return (
     <section className="mx-auto max-w-md space-y-6">
-      <h1 className="text-2xl font-bold">{user.full_name || user.email}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">{user.full_name || user.email}</h1>
+        <button
+          onClick={() => void logout()}
+          className="tap-target rounded-xl border border-error-500/40 px-4 text-sm font-bold text-error-500 transition-colors hover:bg-error-500/10"
+        >
+          Log out
+        </button>
+      </div>
       <dl className="space-y-2 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5 text-sm">
         <div className="flex justify-between">
           <dt className="text-surface-800/60">Email</dt>

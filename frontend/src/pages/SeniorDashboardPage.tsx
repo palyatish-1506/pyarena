@@ -83,6 +83,7 @@ export function SeniorDashboardPage() {
                   Preview
                 </button>
                 <DuplicateButton id={q.id} onDone={refresh} />
+                <DeleteButton id={q.id} title={q.title} onDone={refresh} />
               </div>
             </li>
           ))}
@@ -103,6 +104,20 @@ function DuplicateButton({ id, onDone }: { id: number; onDone: () => void }) {
   return (
     <button onClick={() => mut.mutate()} className="text-primary-600 hover:underline">
       Duplicate
+    </button>
+  );
+}
+
+function DeleteButton({ id, title, onDone }: { id: number; title: string; onDone: () => void }) {
+  const mut = useMutation({ mutationFn: () => api.deleteQuestion(id), onSuccess: onDone });
+  return (
+    <button
+      onClick={() => {
+        if (window.confirm(`Delete "${title}"? This cannot be undone.`)) mut.mutate();
+      }}
+      className="text-error-500 hover:underline"
+    >
+      Delete
     </button>
   );
 }

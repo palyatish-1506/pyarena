@@ -24,7 +24,8 @@ class TodayQuestionsView(generics.ListAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return visible_to_students()
+        # Hide questions this student already answered — keeps Home clean.
+        return visible_to_students().exclude(submissions__user=self.request.user)
 
 
 class QuestionDetailView(generics.RetrieveAPIView):

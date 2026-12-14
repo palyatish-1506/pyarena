@@ -61,12 +61,23 @@ export function Layout() {
               {dark ? <Icon d={ICONS.sun} /> : <Icon d={ICONS.moon} />}
             </button>
             {!loading && user && (
-              <button
-                onClick={() => void logout()}
-                className="hidden rounded-lg px-3 py-2 text-sm font-medium text-surface-800/70 transition-colors hover:bg-surface-100 sm:block dark:text-dark-muted dark:hover:bg-dark-border"
-              >
-                Log out
-              </button>
+              <>
+                <button
+                  onClick={() => void logout()}
+                  aria-label="Log out"
+                  className="tap-target flex h-9 w-9 items-center justify-center rounded-full text-surface-800/60 transition-colors hover:bg-surface-100 sm:hidden dark:text-dark-muted dark:hover:bg-dark-border"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9" />
+                  </svg>
+                </button>
+                <button
+                  onClick={() => void logout()}
+                  className="hidden rounded-lg px-3 py-2 text-sm font-medium text-surface-800/70 transition-colors hover:bg-surface-100 sm:block dark:text-dark-muted dark:hover:bg-dark-border"
+                >
+                  Log out
+                </button>
+              </>
             )}
           </div>
         </div>
