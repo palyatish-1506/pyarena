@@ -1,0 +1,14 @@
+{
+  "name": "PyArena — Learn Python by Competing",
+  "short_name": "PyArena",
+  "description": "Quiz, code problems and live challenges for Python learners",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#3776ab",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
