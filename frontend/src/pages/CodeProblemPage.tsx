@@ -131,7 +131,7 @@ export function CodeProblemPage() {
         <p className="text-sm text-surface-800/60">{problem.difficulty} · {problem.points} pts · {problem.hidden_test_count} hidden test(s)</p>
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-surface-100 bg-white p-4">
+        <div className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-4">
           <Markdown text={problem.description_markdown} />
           <h3 className="mt-4 text-sm font-semibold">Visible tests</h3>
           {problem.visible_tests.map((t) => (
@@ -152,7 +152,7 @@ export function CodeProblemPage() {
               className="w-full rounded-lg border border-surface-200 bg-surface-50 p-2 font-mono text-xs"
             />
             <div className="flex gap-2">
-              <button onClick={runCustom} disabled={busy} className="rounded-lg bg-surface-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+              <button onClick={runCustom} disabled={busy} className="rounded-lg bg-slate-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
                 ▶ Run
               </button>
               <button onClick={runVisibleTests} disabled={busy} className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
@@ -164,7 +164,7 @@ export function CodeProblemPage() {
             </div>
           </div>
           {(stdout || stderr) && (
-            <div className="rounded-xl bg-surface-900 p-3 font-mono text-xs text-white">
+            <div className="rounded-xl bg-[#0f172a] p-3 font-mono text-xs text-white">
               {stderr && <pre className="text-error-400">{stderr}</pre>}
               <pre>{stdout}</pre>
             </div>
@@ -183,7 +183,7 @@ export function CodeProblemPage() {
               <p className="font-bold">{result.status === "accepted" ? `✅ +${result.score} points!` : `❌ ${result.status.replace(/_/g, " ")}`}</p>
               {result.error_hint && <p className="mt-1 text-surface-800/80">💡 {result.error_hint}</p>}
               {result.results?.find((r) => r.stderr) && (
-                <pre className="mt-2 overflow-x-auto rounded-lg bg-surface-900 p-2 text-xs text-error-300">
+                <pre className="mt-2 overflow-x-auto rounded-lg bg-[#0f172a] p-2 text-xs text-red-300">
                   {result.results.find((r) => r.stderr)!.stderr.split("\n").slice(-3).join("\n")}
                 </pre>
               )}

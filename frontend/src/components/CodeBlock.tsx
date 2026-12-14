@@ -14,7 +14,7 @@ export function CodeBlock({ code, className = "" }: { code: string; className?: 
 
   return (
     <pre
-      className={`overflow-x-auto rounded-lg bg-surface-900 p-4 font-mono text-sm text-surface-50 ${className}`}
+      className={`overflow-x-auto rounded-lg bg-[#0f172a] p-4 font-mono text-sm text-slate-100 ${className}`}
     >
       <code ref={ref} className="language-python">
         {code}

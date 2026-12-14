@@ -126,7 +126,7 @@ export function LeaderboardsPage() {
             <li
               key={r.user_id ?? r.division ?? r.rank}
               className={`flex items-center gap-3 rounded-xl border p-3 ${
-                isMe ? "border-primary-400 bg-primary-50" : "border-surface-100 bg-white"
+                isMe ? "border-primary-400 bg-primary-50" : "border-surface-100 bg-white dark:bg-dark-card"
               }`}
             >
               <span className="w-8 text-center font-bold text-surface-800/60">#{r.rank}</span>

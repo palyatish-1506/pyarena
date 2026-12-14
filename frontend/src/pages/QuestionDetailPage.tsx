@@ -102,7 +102,7 @@ export function QuestionDetailPage() {
 
       {result && prevLevel !== null && result.new_level > prevLevel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="animate-pop w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-2xl dark:bg-dark-card">
+          <div className="animate-pop w-full max-w-sm rounded-3xl bg-white dark:bg-dark-card p-8 text-center shadow-2xl dark:bg-dark-card">
             <p className="text-5xl">🎉</p>
             <h2 className="mt-3 font-display text-2xl font-extrabold">Level up!</h2>
             <p className="mt-1 text-surface-800/70 dark:text-dark-muted">
@@ -133,7 +133,7 @@ export function QuestionDetailPage() {
                   className={`tap-target flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-4 text-left text-[15px] font-medium transition-all duration-150 active:scale-[0.98] ${
                     isSel
                       ? "border-primary-500 bg-primary-50 shadow-[var(--shadow-glow)] dark:bg-primary-900/30"
-                      : "border-surface-200 bg-white hover:border-primary-300 dark:border-dark-border dark:bg-dark-card"
+                      : "border-surface-200 bg-white dark:bg-dark-card hover:border-primary-300 dark:border-dark-border dark:bg-dark-card"
                   } ${pressed === opt.id ? "scale-[0.98]" : ""}`}
                 >
                   <span
@@ -155,7 +155,7 @@ export function QuestionDetailPage() {
           {submitError && <p className="text-sm font-semibold text-error-500">{submitError}</p>}
 
           {/* Sticky submit bar on mobile */}
-          <div className="fixed inset-x-0 bottom-16 z-30 border-t border-surface-200/60 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/90 lg:bottom-0">
+          <div className="fixed inset-x-0 bottom-16 z-30 border-t border-surface-200/60 bg-white dark:bg-dark-card/90 px-4 py-3 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/90 lg:bottom-0">
             <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
               <span className="text-sm font-semibold text-surface-800/60 dark:text-dark-muted">
                 {selected.length === 0 ? "Pick an answer" : `${selected.length} selected`}
@@ -219,7 +219,7 @@ function ResultPanel({ result }: { result: SubmitResult }) {
         </p>
       )}
       {result.explanation && (
-        <div className="rounded-2xl bg-white/70 p-4 dark:bg-dark-bg/50">
+        <div className="rounded-2xl bg-white dark:bg-dark-card/70 p-4 dark:bg-dark-bg/50">
           <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-surface-800/50 dark:text-dark-muted">
             Why? 💡
           </h3>

@@ -11,7 +11,7 @@ export function ProfilePage() {
   return (
     <section className="mx-auto max-w-md space-y-6">
       <h1 className="text-2xl font-bold">{user.full_name || user.email}</h1>
-      <dl className="space-y-2 rounded-xl border border-surface-100 bg-white p-5 text-sm">
+      <dl className="space-y-2 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5 text-sm">
         <div className="flex justify-between">
           <dt className="text-surface-800/60">Email</dt>
           <dd>{user.email}</dd>
@@ -43,7 +43,7 @@ export function ProfilePage() {
       <BadgeGallery />
 
       {topics && topics.length > 0 && (
-        <div className="rounded-xl border border-surface-100 bg-white p-5">
+        <div className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
           <h2 className="mb-3 text-sm font-semibold">Topic progress</h2>
           <div className="space-y-3">
             {topics.map((t) => (
@@ -73,7 +73,7 @@ function BadgeGallery() {
   const { data: badges } = useQuery({ queryKey: ["my-badges"], queryFn: api.myBadges });
   if (!badges || badges.length === 0) return null;
   return (
-    <div className="rounded-xl border border-surface-100 bg-white p-5">
+    <div className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
       <h2 className="mb-3 text-sm font-semibold">Badges ({badges.length})</h2>
       <div className="flex flex-wrap gap-2">
         {badges.map((b) => (

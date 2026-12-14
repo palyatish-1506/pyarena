@@ -66,7 +66,7 @@ export function SeniorDashboardPage() {
           {questions.map((q) => (
             <li
               key={q.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-surface-100 bg-white p-4"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-4"
             >
               <div>
                 <p className="font-medium">{q.title}</p>
@@ -124,7 +124,7 @@ function StudentPreview({ questionId }: { questionId: number }) {
       {q.code_snippet && <div className="mt-3"><CodeBlock code={q.code_snippet} /></div>}
       <ul className="mt-3 space-y-1">
         {q.options.map((o) => (
-          <li key={o.id} className="rounded border border-surface-200 bg-white px-3 py-2 text-sm">
+          <li key={o.id} className="rounded border border-surface-200 bg-white dark:bg-dark-card px-3 py-2 text-sm">
             {o.text}
           </li>
         ))}
@@ -199,7 +199,7 @@ function QuestionBuilder({
   const correctCount = options.filter((o) => o.is_correct).length;
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-surface-100 bg-white p-5 shadow-sm">
+    <form onSubmit={onSubmit} className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-semibold">{editing ? `Edit: ${editing.title}` : "New question"}</h2>
         {editing && (

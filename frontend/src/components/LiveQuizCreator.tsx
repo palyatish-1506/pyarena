@@ -64,7 +64,7 @@ export function LiveQuizCreator() {
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-surface-100 bg-white p-5">
+    <div className="space-y-3 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
       <h2 className="font-semibold">🎮 Create Live Quiz</h2>
       <div className="flex gap-2">
         <input

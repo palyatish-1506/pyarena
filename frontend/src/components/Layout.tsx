@@ -46,7 +46,7 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-surface-50 font-sans text-surface-900 dark:bg-dark-bg dark:text-dark-text">
       {/* Sticky header */}
-      <header className="sticky top-0 z-40 border-b border-surface-200/60 bg-white/80 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/80">
+      <header className="sticky top-0 z-40 border-b border-surface-200/60 bg-white dark:bg-dark-card/80 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <NavLink to="/" className="font-display text-xl font-extrabold tracking-tight text-primary-600 dark:text-primary-400">
             Py<span className="text-accent-500">Arena</span>
@@ -78,7 +78,7 @@ export function Layout() {
       </main>
 
       {/* Mobile bottom tab bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-surface-200/60 bg-white/90 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/90 lg:hidden" aria-label="Main navigation">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-surface-200/60 bg-white dark:bg-dark-card/90 backdrop-blur-md dark:border-dark-border dark:bg-dark-card/90 lg:hidden" aria-label="Main navigation">
         <div className="mx-auto flex max-w-lg">
           <NavLink to="/" end className={tabClass}>
             <Icon d={ICONS.home} /> Home

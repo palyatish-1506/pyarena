@@ -27,7 +27,7 @@ function QuestionCard({ q }: { q: StudentQuestion }) {
   return (
     <Link
       to={`/questions/${q.id}`}
-      className="group animate-float block rounded-2xl border border-surface-200 bg-white p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-[var(--shadow-pop)] dark:border-dark-border dark:bg-dark-card"
+      className="group animate-float block rounded-2xl border border-surface-200 bg-white dark:bg-dark-card p-4 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-400 hover:shadow-[var(--shadow-pop)] dark:border-dark-border dark:bg-dark-card"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
@@ -52,7 +52,7 @@ function SkeletonCard() {
 
 function StatPill({ emoji, value, label, color }: { emoji: string; value: string | number; label: string; color: string }) {
   return (
-    <div className={`flex flex-1 items-center gap-2.5 rounded-2xl border border-surface-200 bg-white px-4 py-3 shadow-[var(--shadow-card)] dark:border-dark-border dark:bg-dark-card ${color}`}>
+    <div className={`flex flex-1 items-center gap-2.5 rounded-2xl border border-surface-200 bg-white dark:bg-dark-card px-4 py-3 shadow-[var(--shadow-card)] dark:border-dark-border dark:bg-dark-card ${color}`}>
       <span className="text-xl">{emoji}</span>
       <div className="leading-tight">
         <p className="text-lg font-extrabold">{value}</p>
@@ -120,7 +120,7 @@ export function HomePage() {
       </div>
 
       {/* Level progress */}
-      <div className="rounded-2xl border border-surface-200 bg-white p-4 shadow-[var(--shadow-card)] dark:border-dark-border dark:bg-dark-card">
+      <div className="rounded-2xl border border-surface-200 bg-white dark:bg-dark-card p-4 shadow-[var(--shadow-card)] dark:border-dark-border dark:bg-dark-card">
         <div className="flex items-center justify-between text-sm">
           <span className="font-bold">{levelTitle}</span>
           <span className="font-semibold text-surface-800/50 dark:text-dark-muted">{xpInLevel}/100 XP to next</span>
@@ -131,6 +131,16 @@ export function HomePage() {
             style={{ width: `${xpInLevel}%` }}
           />
         </div>
+      </div>
+
+      {/* Quick links — nothing lost from the old nav */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <QuickLink to="/problems" emoji="💻" label="Code Problems" />
+        <QuickLink to="/history" emoji="🕘" label="My History" />
+        <QuickLink to="/leaderboard" emoji="🏆" label="Leaderboard" />
+        {(user.role === "senior" || user.role === "admin") && (
+          <QuickLink to="/senior" emoji="🛠️" label="Senior Dashboard" highlight />
+        )}
       </div>
 
       {/* Join live quiz */}
@@ -167,6 +177,22 @@ export function HomePage() {
   );
 }
 
+function QuickLink({ to, emoji, label, highlight }: { to: string; emoji: string; label: string; highlight?: boolean }) {
+  return (
+    <Link
+      to={to}
+      className={`tap-target flex flex-col items-center justify-center gap-1 rounded-2xl border px-3 py-3.5 text-center shadow-[var(--shadow-card)] transition-transform hover:scale-[1.03] active:scale-95 ${
+        highlight
+          ? "border-accent-400/60 bg-accent-400/15 dark:border-accent-400/40"
+          : "border-surface-200 bg-white dark:border-dark-border dark:bg-dark-card"
+      }`}
+    >
+      <span className="text-2xl">{emoji}</span>
+      <span className="text-xs font-bold leading-tight">{label}</span>
+    </Link>
+  );
+}
+
 function JoinBox() {
   const [code, setCode] = useState("");
   const navigate = useNavigate();
@@ -185,7 +211,7 @@ function JoinBox() {
         placeholder="Join live quiz — 6-char code"
         maxLength={6}
         aria-label="Live quiz code"
-        className="tap-target w-44 rounded-xl border border-surface-200 bg-white px-4 font-mono text-sm uppercase tracking-widest dark:border-dark-border dark:bg-dark-card"
+        className="tap-target w-44 rounded-xl border border-surface-200 bg-white dark:bg-dark-card px-4 font-mono text-sm uppercase tracking-widest dark:border-dark-border dark:bg-dark-card"
       />
       <button className="tap-target rounded-xl bg-accent-400 px-4 text-sm font-extrabold text-surface-900 shadow-[var(--shadow-card)] transition-transform hover:scale-[1.03] active:scale-95">
         Join ⚡

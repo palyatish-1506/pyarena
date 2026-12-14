@@ -137,7 +137,7 @@ export function LiveQuizPage() {
       )}
 
       {finished && (
-        <div className="rounded-xl border border-surface-100 bg-white p-5">
+        <div className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
           <h2 className="mb-3 text-lg font-bold">🏆 Final podium</h2>
           <ol className="space-y-2">
             {finished.leaderboard?.map((p: LeaderRow, i: number) => (
@@ -158,11 +158,11 @@ export function LiveQuizPage() {
       )}
 
       {q && !reveal && !finished && (
-        <div className="space-y-3 rounded-xl border border-surface-100 bg-white p-5">
+        <div className="space-y-3 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
           <p className="text-xs text-surface-800/60">Question {q.index + 1}/{q.total} · {q.time_limit}s</p>
           <h2 className="text-lg font-semibold">{q.title}</h2>
           <pre className="whitespace-pre-wrap text-sm">{q.body_markdown}</pre>
-          {q.code_snippet && <pre className="rounded-lg bg-surface-900 p-3 text-sm text-white">{q.code_snippet}</pre>}
+          {q.code_snippet && <pre className="rounded-lg bg-[#0f172a] p-3 text-sm text-white">{q.code_snippet}</pre>}
           <div className="space-y-2">
             {q.options.map((o: QuizOption) => (
               <button
@@ -197,7 +197,7 @@ export function LiveQuizPage() {
       )}
 
       {state?.leaderboard && state.leaderboard.length > 0 && (
-        <div className="rounded-xl border border-surface-100 bg-white p-4 text-sm">
+        <div className="rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-4 text-sm">
           <p className="mb-2 font-semibold">Top players</p>
           {state.leaderboard.slice(0, 5).map((p: LeaderRow) => (
             <p key={p.rank}>#{p.rank} {p.name} — {p.score}</p>

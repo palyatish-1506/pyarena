@@ -41,7 +41,7 @@ export function CommentsSection({ questionId }: { questionId: number }) {
   const comments = data?.results ?? [];
 
   return (
-    <section className="space-y-4 rounded-xl border border-surface-100 bg-white p-5">
+    <section className="space-y-4 rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-5">
       <h2 className="font-semibold">Discussion ({comments.length})</h2>
 
       <form onSubmit={submit} className="space-y-2">

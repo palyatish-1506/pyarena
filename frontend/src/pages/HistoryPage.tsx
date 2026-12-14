@@ -21,7 +21,7 @@ export function HistoryPage() {
       )}
       <ul className="space-y-2">
         {data?.results.map((h) => (
-          <li key={h.id} className="flex items-center justify-between rounded-xl border border-surface-100 bg-white p-4">
+          <li key={h.id} className="flex items-center justify-between rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-4">
             <div>
               <Link to={`/questions/${h.question}`} className="font-medium hover:underline">
                 {h.question_title}

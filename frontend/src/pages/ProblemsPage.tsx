@@ -10,7 +10,7 @@ export function ProblemsPage() {
       <p className="text-sm text-surface-800/60">Solve problems in the browser — practice free, earn points on server-graded submissions.</p>
       <div className="space-y-2">
         {(problems ?? []).map((p) => (
-          <Link key={p.id} to={`/problems/${p.slug}`} className="block rounded-xl border border-surface-100 bg-white p-4 shadow-sm hover:border-primary-300">
+          <Link key={p.id} to={`/problems/${p.slug}`} className="block rounded-xl border border-surface-100 bg-white dark:bg-dark-card p-4 shadow-sm hover:border-primary-300">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">{p.title}</h2>
               <span className="text-sm font-bold text-primary-600">{p.points} pts</span>
