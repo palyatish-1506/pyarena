@@ -22,6 +22,7 @@ export function CodeProblemPage() {
   const viewRef = useRef<EditorView | null>(null);
   const workerRef = useRef<Worker | null>(null);
   const [code, setCode] = useState("");
+  const [stdin, setStdin] = useState("");
   const [stdout, setStdout] = useState("");
   const [stderr, setStderr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -88,6 +89,14 @@ export function CodeProblemPage() {
     });
   }
 
+  const norm = (s: string) => s.trim().split(/\s+/).join(" ");
+
+  async function runCustom() {
+    setBusy(true);
+    await runWithTimeout(stdin);
+    setBusy(false);
+  }
+
   async function runVisibleTests() {
     if (!problem) return;
     setBusy(true);
@@ -95,7 +104,8 @@ export function CodeProblemPage() {
     const results: typeof testResults = [];
     for (const t of problem.visible_tests) {
       const r = await runWithTimeout(t.input);
-      results.push({ input: t.input, expected: t.expected_output, actual: r.stdout.trim(), passed: r.stdout.trim() === t.expected_output.trim() && !r.stderr });
+      const passed = norm(r.stdout) === norm(t.expected_output) && !r.stderr;
+      results.push({ input: t.input, expected: t.expected_output, actual: r.stderr || r.stdout.trim(), passed });
       setTestResults([...results]);
     }
     setBusy(false);
@@ -133,13 +143,25 @@ export function CodeProblemPage() {
         </div>
         <div className="space-y-3">
           <div ref={hostRef} className="overflow-hidden rounded-xl border border-surface-200" />
-          <div className="flex gap-2">
-            <button onClick={runVisibleTests} disabled={busy} className="rounded-lg bg-surface-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
-              {busy ? "Running…" : "▶ Run visible tests"}
-            </button>
-            <button onClick={submitForGrade} disabled={busy} className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
-              Submit for points
-            </button>
+          <div className="space-y-2">
+            <textarea
+              value={stdin}
+              onChange={(e) => setStdin(e.target.value)}
+              placeholder="Input (stdin) — one value per line, e.g.&#10;5&#10;3"
+              rows={3}
+              className="w-full rounded-lg border border-surface-200 bg-surface-50 p-2 font-mono text-xs"
+            />
+            <div className="flex gap-2">
+              <button onClick={runCustom} disabled={busy} className="rounded-lg bg-surface-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+                ▶ Run
+              </button>
+              <button onClick={runVisibleTests} disabled={busy} className="rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+                {busy ? "Running…" : "▶ Run visible tests"}
+              </button>
+              <button onClick={submitForGrade} disabled={busy} className="rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-surface-900 disabled:opacity-40">
+                Submit for points
+              </button>
+            </div>
           </div>
           {(stdout || stderr) && (
             <div className="rounded-xl bg-surface-900 p-3 font-mono text-xs text-white">

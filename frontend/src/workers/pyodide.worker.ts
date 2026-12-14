@@ -38,7 +38,6 @@ self.onmessage = async (e: MessageEvent) => {
     }
     if (msg.type === "run") {
       const py = await getPyodide();
-      // Pyodide's input() uses setStdin, not sys.stdin — feed lines directly.
       const pyapi = py as unknown as {
         setStdin(o: { stdin: () => string | null }): void;
         setStdout(o: { batched: (s: string) => void }): void;
@@ -50,6 +49,12 @@ self.onmessage = async (e: MessageEvent) => {
       pyapi.setStdin({ stdin: () => (idx < lines.length ? lines[idx++] : null) });
       pyapi.setStdout({ batched: (s) => (stdout += s) });
       pyapi.setStderr({ batched: (s) => (stderr += s) });
+      // LeetCode-style: input("prompt") must not echo the prompt to stdout.
+      py.runPython(`
+import builtins
+_real_input = builtins.input
+builtins.input = lambda prompt="": _real_input()
+`);
       try {
         await py.runPythonAsync(msg.code);
       } catch (err) {
