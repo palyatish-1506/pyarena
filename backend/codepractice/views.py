@@ -74,7 +74,8 @@ def submit(request, slug):
         out = run_on_piston(code, t.input_data, p.time_limit_ms, p.memory_limit_mb)
         actual = out["stdout"].strip()
         expected = t.expected_output.strip()
-        passed = out["code"] == 0 and actual == expected
+        # Whitespace-normalized compare: trailing spaces/newlines don't fail.
+        passed = out["code"] == 0 and " ".join(actual.split()) == " ".join(expected.split())
         results.append(
             {
                 "input": t.input_data,

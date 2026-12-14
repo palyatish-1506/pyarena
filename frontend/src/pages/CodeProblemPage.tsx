@@ -28,6 +28,7 @@ export function CodeProblemPage() {
   const [result, setResult] = useState<{
     status: string; score: number; points_possible: number;
     error_hint: string; flagged_similar: boolean; message: string;
+    results?: { stderr: string }[];
   } | null>(null);
   const [testResults, setTestResults] = useState<{ input: string; expected: string; actual: string; passed: boolean }[]>([]);
 
@@ -159,6 +160,11 @@ export function CodeProblemPage() {
             <div className={`rounded-xl border p-4 text-sm ${result.status === "accepted" ? "border-success-500/40 bg-success-500/10" : "border-error-500/40 bg-error-500/10"}`}>
               <p className="font-bold">{result.status === "accepted" ? `✅ +${result.score} points!` : `❌ ${result.status.replace(/_/g, " ")}`}</p>
               {result.error_hint && <p className="mt-1 text-surface-800/80">💡 {result.error_hint}</p>}
+              {result.results?.find((r) => r.stderr) && (
+                <pre className="mt-2 overflow-x-auto rounded-lg bg-surface-900 p-2 text-xs text-error-300">
+                  {result.results.find((r) => r.stderr)!.stderr.split("\n").slice(-3).join("\n")}
+                </pre>
+              )}
               {result.message && <p className="mt-1 text-amber-600">⚠️ {result.message}</p>}
             </div>
           )}
